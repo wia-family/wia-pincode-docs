@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="icon" type="image/png" href="https://wiacode.com/favicon.png">
+    <link rel="shortcut icon" type="image/png" href="https://wiacode.com/favicon.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WIA Code API Documentation - YUJIN Transform Implementation</title>
+    <meta name="description" content="Official API documentation for WIA Code System using YUJIN Transform. Free tier and enterprise solutions.">
+    <style>
+        :root {
+            --primary: #764ba2;
+            --secondary: #667eea;
+            --success: #4CAF50;
+            --warning: #FF9800;
+            --danger: #f44336;
+            --dark: #212121;
+            --light: #f5f5f5;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            background: #f8f9fa;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--primary) 100%);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .api-section {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            margin: 30px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .endpoint {
+            background: #f8f9fa;
+            border-left: 4px solid var(--primary);
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        .method {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 3px;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        
+        .method.get { background: #4CAF50; color: white; }
+        .method.post { background: #2196F3; color: white; }
+        
+        .code-block {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 5px;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            margin: 15px 0;
+        }
+        
+        .pricing-table {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 30px 0;
+        }
+        
+        .pricing-card {
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        
+        .pricing-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        .pricing-card.featured {
+            border-color: var(--primary);
+            background: linear-gradient(135deg, #f8f9fa 0%, #e8eaf6 100%);
+        }
+        
+        .price {
+            font-size: 36px;
+            font-weight: bold;
+            color: var(--primary);
+            margin: 20px 0;
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 3px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+        
+        .badge.free { background: #E8F5E9; color: #2E7D32; }
+        .badge.paid { background: #FFF3E0; color: #F57C00; }
+        .badge.beta { background: #E3F2FD; color: #1976D2; }
+        
+        .warning-box {
+            background: #FFF3E0;
+            border: 2px solid #FF9800;
+            border-radius: 5px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        .info-box {
+            background: #E3F2FD;
+            border: 2px solid #2196F3;
+            border-radius: 5px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        th {
+            background: #f5f5f5;
+            font-weight: 600;
+        }
+        
+        .tabs {
+            display: flex;
+            border-bottom: 2px solid #e0e0e0;
+            margin-bottom: 20px;
+        }
+        
+        .tab {
+            padding: 10px 20px;
+            cursor: pointer;
+            border: none;
+            background: none;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+        
+        .tab.active {
+            border-bottom: 3px solid var(--primary);
+            color: var(--primary);
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>WIA Code API Documentation</h1>
+        <p style="font-size: 20px; margin-top: 10px;">Powered by YUJIN Transform</p>
+        <p style="opacity: 0.9;">Free tier available • Enterprise solutions • 11cm precision globally</p>
+    </div>
+
+    <div class="container">
+        <!-- Introduction -->
+        <div class="api-section">
+            <h2>🚀 Introduction</h2>
+            <p>The WIA Code API provides programmatic access to the YUJIN Transform algorithm, converting GPS coordinates to 9-digit universal location codes.</p>
+            
+            <div class="info-box">
+                <strong>📐 YUJIN Transform</strong><br>
+                Mathematical foundation: <code>YUJIN(φ,λ) = [⌊((φ+90)/180)×999999⌋]-[⌊((λ+180)/360)×999⌋]</code><br>
+                <a href="/docs/yujin-transform.html" target="_blank">Learn more about YUJIN Transform →</a>
+            </div>
+        </div>
+
+        <!-- Pricing -->
+        <div class="api-section">
+            <h2>💳 Pricing & Access Levels</h2>
+            
+            <div class="pricing-table">
+                <div class="pricing-card">
+                    <h3>Free Tier</h3>
+                    <div class="badge free">FREE</div>
+                    <div class="price">$0</div>
+                    <ul style="text-align: left; list-style: none; padding: 0;">
+                        <li>✅ 100 requests/day</li>
+                        <li>✅ Personal use</li>
+                        <li>✅ Basic endpoints</li>
+                        <li>✅ Community support</li>
+                        <li>❌ Batch processing</li>
+                        <li>❌ Commercial use</li>
+                    </ul>
+                    <button style="width: 100%; padding: 10px; margin-top: 20px; border: 2px solid var(--primary); background: white; color: var(--primary); border-radius: 5px; cursor: pointer;">
+                        Get Free API Key
+                    </button>
+                </div>
+                
+                <div class="pricing-card featured">
+                    <h3>Enterprise</h3>
+                    <div class="badge paid">POPULAR</div>
+                    <div class="price">$999<span style="font-size: 16px;">/month</span></div>
+                    <ul style="text-align: left; list-style: none; padding: 0;">
+                        <li>✅ Unlimited requests</li>
+                        <li>✅ Commercial use</li>
+                        <li>✅ All endpoints</li>
+                        <li>✅ Priority support</li>
+                        <li>✅ Batch processing</li>
+                        <li>✅ 99.9% SLA</li>
+                    </ul>
+                    <button style="width: 100%; padding: 10px; margin-top: 20px; background: var(--primary); color: white; border: none; border-radius: 5px; cursor: pointer;">
+                        Contact Sales
+                    </button>
+                </div>
+                
+                <div class="pricing-card">
+                    <h3>Government/NGO</h3>
+                    <div class="badge free">FREE</div>
+                    <div class="price">$0</div>
+                    <ul style="text-align: left; list-style: none; padding: 0;">
+                        <li>✅ Unlimited requests</li>
+                        <li>✅ Official use</li>
+                        <li>✅ All endpoints</li>
+                        <li>✅ Direct support</li>
+                        <li>✅ Batch processing</li>
+                        <li>✅ Special agreement</li>
+                    </ul>
+                    <button style="width: 100%; padding: 10px; margin-top: 20px; border: 2px solid var(--success); background: white; color: var(--success); border-radius: 5px; cursor: pointer;">
+                        Apply for Access
+                    </button>
+                </div>
+            </div>
+            
+            <div class="warning-box">
+                <strong>⚠️ Commercial Use Policy</strong><br>
+                Free tier is for personal use only. Any commercial use (delivery services, logistics, real estate, etc.) requires an Enterprise license.
+            </div>
+        </div>
+
+        <!-- Authentication -->
+        <div class="api-section">
+            <h2>🔑 Authentication</h2>
+            <p>All API requests require an API key. Include it in the request header:</p>
+            
+            <div class="code-block">
+curl -H "X-API-Key: YOUR_API_KEY" \
+     https://api.wiacode.com/v1/encode
+            </div>
+            
+            <table>
+                <tr>
+                    <th>Header</th>
+                    <th>Value</th>
+                    <th>Required</th>
+                </tr>
+                <tr>
+                    <td><code>X-API-Key</code></td>
+                    <td>Your API key</td>
+                    <td>Yes</td>
+                </tr>
+                <tr>
+                    <td><code>Content-Type</code></td>
+                    <td>application/json</td>
+                    <td>For POST requests</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- Endpoints -->
+        <div class="api-section">
+            <h2>📍 Core Endpoints</h2>
+            
+            <div class="tabs">
+                <button class="tab active" onclick="showTab('basic')">Basic</button>
+                <button class="tab" onclick="showTab('advanced')">Advanced</button>
+                <button class="tab" onclick="showTab('enterprise')">Enterprise</button>
+            </div>
+            
+            <!-- Basic Endpoints -->
+            <div id="basic" class="tab-content active">
+                <div class="endpoint">
+                    <span class="method get">GET</span>
+                    <strong>/v1/encode</strong>
+                    <span class="badge free">FREE</span>
+                    <p>Convert GPS coordinates to WIA Code using YUJIN Transform</p>
+                    
+                    <h4>Parameters:</h4>
+                    <table>
+                        <tr>
+                            <th>Parameter</th>
+                            <th>Type</th>
+                            <th>Description</th>
+                        </tr>
+                        <tr>
+                            <td>lat</td>
+                            <td>float</td>
+                            <td>Latitude (-90 to 90)</td>
+                        </tr>
+                        <tr>
+                            <td>lng</td>
+                            <td>float</td>
+                            <td>Longitude (-180 to 180)</td>
+                        </tr>
+                    </table>
+                    
+                    <h4>Example Request:</h4>
+                    <div class="code-block">
+GET /v1/encode?lat=37.5665&lng=126.9780
+
+Response:
+{
+    "wia_code": "708-698-852",
+    "wia_full": "1-003-708-698-852",
+    "precision_cm": 11,
+    "location": {
+                        "latitude": 37.5665,
+        "longitude": 126.9780
+    }
+}
+                    </div>
+                </div>
+                
+                <div class="endpoint">
+                    <span class="method get">GET</span>
+                    <strong>/v1/decode</strong>
+                    <span class="badge free">FREE</span>
+                    <p>Convert WIA Code back to GPS coordinates</p>
+                    
+                    <h4>Parameters:</h4>
+                    <table>
+                        <tr>
+                            <th>Parameter</th>
+                            <th>Type</th>
+                            <th>Description</th>
+                        </tr>
+                        <tr>
+                            <td>wia</td>
+                            <td>string</td>
+                            <td>WIA Code (e.g., "708-698-852")</td>
+                        </tr>
+                    </table>
+                    
+                    <h4>Example Request:</h4>
+                    <div class="code-block">
+GET /v1/decode?wia=708-698-852
+
+Response:
+{
+    "latitude": 37.5665,
+    "longitude": 126.9780,
+    "wia_code": "708-698-852",
+    "city": "Seoul",
+    "country": "South Korea"
+}
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Advanced Endpoints -->
+            <div id="advanced" class="tab-content">
+                <div class="endpoint">
+                    <span class="method post">POST</span>
+                    <strong>/v1/validate</strong>
+                    <span class="badge free">FREE</span>
+                    <p>Validate WIA Code format and checksum</p>
+                    
+                    <div class="code-block">
+POST /v1/validate
+{
+    "wia_code": "708-698-852"
+}
+
+Response:
+{
+    "valid": true,
+    "format": "XXX-XXX-XXX",
+    "type": "standard",
+    "precision_cm": 11
+}
+                    </div>
+                </div>
+                
+                <div class="endpoint">
+                    <span class="method get">GET</span>
+                    <strong>/v1/distance</strong>
+                    <span class="badge free">FREE</span>
+                    <p>Calculate distance between two WIA Codes</p>
+                    
+                    <div class="code-block">
+GET /v1/distance?from=708-698-852&to=716-005-285
+
+Response:
+{
+    "distance_km": 11087.54,
+    "distance_miles": 6889.23,
+    "bearing": 34.5,
+    "travel_time_estimate": {
+        "flight": "13 hours",
+        "driving": "Not possible"
+    }
+}
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Enterprise Endpoints -->
+            <div id="enterprise" class="tab-content">
+                <div class="endpoint">
+                    <span class="method post">POST</span>
+                    <strong>/v1/batch/encode</strong>
+                    <span class="badge paid">ENTERPRISE</span>
+                    <p>Batch convert up to 10,000 GPS coordinates</p>
+                    
+                    <div class="code-block">
+POST /v1/batch/encode
+{
+    "locations": [
+        {"lat": 37.5665, "lng": 126.9780, "id": "seoul"},
+        {"lat": 35.6762, "lng": 139.6503, "id": "tokyo"},
+        // ... up to 10,000 items
+    ]
+}
+
+Response:
+{
+    "results": [
+        {"id": "seoul", "wia_code": "708-698-852"},
+        {"id": "tokyo", "wia_code": "698-167-888"},
+    ],
+    "processed": 2,
+    "errors": 0
+}
+                    </div>
+                </div>
+                
+                <div class="endpoint">
+                    <span class="method post">POST</span>
+                    <strong>/v1/enterprise/phone-link</strong>
+                    <span class="badge paid">ENTERPRISE</span>
+                    <p>Link phone numbers to WIA Codes for delivery services</p>
+                    
+                    <div class="code-block">
+POST /v1/enterprise/phone-link
+{
+    "phone": "+82-10-1234-5678",
+    "wia_code": "708-698-852",
+    "type": "primary",
+    "schedule": {
+        "weekday": "708-698-852",  // Office
+        "weekend": "709-123-456"   // Home
+    }
+}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Rate Limits -->
+        <div class="api-section">
+            <h2>⚡ Rate Limits</h2>
+            
+            <table>
+                <tr>
+                    <th>Tier</th>
+                    <th>Requests/Day</th>
+                    <th>Requests/Second</th>
+                    <th>Batch Size</th>
+                </tr>
+                <tr>
+                    <td>Free</td>
+                    <td>100</td>
+                    <td>1</td>
+                    <td>N/A</td>
+                </tr>
+                <tr>
+                    <td>Enterprise</td>
+                    <td>Unlimited</td>
+                    <td>100</td>
+                    <td>10,000</td>
+                </tr>
+                <tr>
+                    <td>Government/NGO</td>
+                    <td>Unlimited</td>
+                    <td>50</td>
+                    <td>10,000</td>
+                </tr>
+            </table>
+            
+            <div class="info-box">
+                <strong>📊 Rate Limit Headers</strong><br>
+                Every response includes rate limit information:
+                <ul>
+                    <li><code>X-RateLimit-Limit</code>: Maximum requests allowed</li>
+                    <li><code>X-RateLimit-Remaining</code>: Requests remaining</li>
+                    <li><code>X-RateLimit-Reset</code>: Time when limit resets (Unix timestamp)</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Error Codes -->
+        <div class="api-section">
+            <h2>❌ Error Codes</h2>
+            
+            <table>
+                <tr>
+                    <th>Code</th>
+                    <th>Message</th>
+                    <th>Description</th>
+                </tr>
+                <tr>
+                    <td>400</td>
+                    <td>Bad Request</td>
+                    <td>Invalid parameters or malformed request</td>
+                </tr>
+                <tr>
+                    <td>401</td>
+                    <td>Unauthorized</td>
+                    <td>Missing or invalid API key</td>
+                </tr>
+                <tr>
+                    <td>403</td>
+                    <td>Forbidden</td>
+                    <td>Access denied (e.g., free tier accessing enterprise endpoint)</td>
+                </tr>
+                <tr>
+                    <td>429</td>
+                    <td>Too Many Requests</td>
+                    <td>Rate limit exceeded</td>
+                </tr>
+                <tr>
+                    <td>500</td>
+                    <td>Internal Server Error</td>
+                    <td>Server error (rare)</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- SDKs -->
+        <div class="api-section">
+            <h2>📦 SDKs & Libraries</h2>
+            
+            <div class="tabs">
+                <button class="tab active" onclick="showLang('javascript')">JavaScript</button>
+                <button class="tab" onclick="showLang('python')">Python</button>
+                <button class="tab" onclick="showLang('php')">PHP</button>
+            </div>
+            
+            <div id="javascript" class="tab-content active">
+                <h3>JavaScript/Node.js</h3>
+                <div class="code-block">
+// Install
+npm install wia-code-sdk
+
+// Usage
+const WIA = require('wia-code-sdk');
+const wia = new WIA('YOUR_API_KEY');
+
+// Encode GPS to WIA
+const result = await wia.encode(37.5665, 126.9780);
+console.log(result.wia_code); // "708-698-852"
+
+// Decode WIA to GPS
+const location = await wia.decode('708-698-852');
+console.log(location.latitude, location.longitude);
+                </div>
+            </div>
+            
+            <div id="python" class="tab-content">
+                <h3>Python</h3>
+                <div class="code-block">
+# Install
+pip install wia-code-sdk
+
+# Usage
+from wia_code import WIAClient
+
+client = WIAClient('YOUR_API_KEY')
+
+# Encode GPS to WIA
+result = client.encode(37.5665, 126.9780)
+print(result['wia_code'])  # "708-698-852"
+
+# Decode WIA to GPS
+location = client.decode('708-698-852')
+print(location['latitude'], location['longitude'])
+                </div>
+            </div>
+            
+            <div id="php" class="tab-content">
+                <h3>PHP</h3>
+                <div class="code-block">
+// Install via Composer
+composer require wia-code/sdk
+
+// Usage
+$wia = new WIACode\Client('YOUR_API_KEY');
+
+// Encode GPS to WIA
+$result = $wia->encode(37.5665, 126.9780);
+echo $result->wia_code; // "708-698-852"
+
+// Decode WIA to GPS
+$location = $wia->decode('708-698-852');
+echo $location->latitude . ', ' . $location->longitude;
+                </div>
+            </div>
+        </div>
+
+        <!-- Implementation Guide -->
+        <div class="api-section">
+            <h2>🚀 Implementation Guide</h2>
+            
+            <h3>For Delivery Services</h3>
+            <div class="code-block">
+// 1. Customer provides phone number
+const phoneNumber = '+82-10-1234-5678';
+
+// 2. Get WIA Code linked to phone
+const { wia_code } = await wia.getLocationByPhone(phoneNumber);
+
+// 3. Navigate to location
+const { latitude, longitude } = await wia.decode(wia_code);
+navigateTo(latitude, longitude);
+            </div>
+            
+            <h3>For Emergency Services</h3>
+            <div class="code-block">
+// 1. Get caller's WIA Code
+const wiaCode = '708-698-852';
+
+// 2. Find nearest emergency units
+const units = await wia.findNearestEmergency(wiaCode, {
+    type: 'ambulance',
+    radius: 10 // km
+});
+
+// 3. Dispatch to exact location
+dispatch(units[0], wiaCode);
+            </div>
+        </div>
+
+        <!-- FAQ -->
+        <div class="api-section">
+            <h2>❓ FAQ</h2>
+            
+            <details>
+                <summary><strong>What is YUJIN Transform?</strong></summary>
+                <p style="margin-top: 10px;">YUJIN Transform is the mathematical formula that powers WIA Code, converting GPS coordinates to 9-digit codes. <a href="/docs/yujin-transform.html" target="_blank">Learn more →</a></p>
+            </details>
+            
+            <details>
+                <summary><strong>Can I use the free API for my business?</strong></summary>
+                <p style="margin-top: 10px;">No, commercial use requires an Enterprise license ($999/month). The free tier is for personal use, education, and testing only.</p>
+            </details>
+            
+            <details>
+                <summary><strong>How accurate is WIA Code?</strong></summary>
+                <p style="margin-top: 10px;">WIA Code provides 11cm precision at the equator, with even better precision at higher latitudes. This is more accurate than most GPS devices.</p>
+            </details>
+            
+            <details>
+                <summary><strong>Is the API available in my country?</strong></summary>
+                <p style="margin-top: 10px;">Yes! WIA Code works globally. Government and NGO usage is free in 50+ developing nations.</p>
+            </details>
+        </div>
+
+        <!-- Contact -->
+        <div class="api-section" style="text-align: center; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+            <h2>🤝 Ready to Get Started?</h2>
+            <p style="font-size: 18px; margin: 20px 0;">Join thousands of developers using WIA Code API</p>
+            
+            <div style="display: flex; gap: 20px; justify-content: center; margin-top: 30px;">
+                <a href="#" style="background: white; color: var(--primary); padding: 15px 30px; text-decoration: none; border-radius: 5px; font-weight: bold;">
+                    Get Free API Key
+                </a>
+                <a href="mailto:api@wiacode.com" style="background: transparent; color: white; padding: 15px 30px; text-decoration: none; border: 2px solid white; border-radius: 5px; font-weight: bold;">
+                    Contact Sales
+                </a>
+            </div>
+            
+            <p style="margin-top: 30px; opacity: 0.9;">
+                Questions? Email us at <a href="mailto:api@wiacode.com" style="color: white;">api@wiacode.com</a>
+            </p>
+        </div>
+    </div>
+
+    <script>
+        function showTab(tabName) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelectorAll('.tab').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Show selected tab
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+        }
+        
+        function showLang(lang) {
+            // Hide all language tabs
+            document.querySelectorAll('#javascript, #python, #php').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Show selected language
+            document.getElementById(lang).classList.add('active');
+        }
+    </script>
+</body>
+</html>
