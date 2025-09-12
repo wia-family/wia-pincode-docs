@@ -1,7 +1,7 @@
 {
-  "WIA_CODE_TECHNICAL_SPECIFICATION": {
+  "WIA_PINCODE_TECHNICAL_SPECIFICATION": {
     "version": "1.0",
-    "title": "WIA Code Original Technical Specification",
+    "title": "WIA Pin Code Original Technical Specification",
     "created": "2024-08-20",
     "copyright": "Open Source - No Patent (Like Coca-Cola Recipe)",
     "philosophy": "주소는 인권이다. 21억 명에게 무료로 제공한다.",
@@ -169,7 +169,7 @@
       },
       "privacy_protection": {
         "concept": "배달업체는 전화번호 모름",
-        "flow": "고객 전화번호 → WIA 시스템 → WIA Code만 전달 → 배달업체"
+        "flow": "고객 전화번호 → WIA Pin Code 시스템 → WIA Pin Code만 전달 → 배달업체"
       },
       "global_support": {
         "all_countries": "모든 국가 전화번호 체계 그대로 지원",
@@ -251,7 +251,7 @@
         "step4": "Apply operations",
         "step5": "Return structured object"
       },
-      "example_function": "function parseWIA(code) {\n  const base = code.match(/\\d{3}-\\d{3}-\\d{3}/)[0];\n  const extensions = code.replace(base, '');\n  // Parse extensions with math operators\n  return { base, extensions };\n}"
+      "example_function": "function parseWIAPinCode(code) {\n  const base = code.match(/\\d{3}-\\d{3}-\\d{3}/)[0];\n  const extensions = code.replace(base, '');\n  // Parse extensions with math operators\n  return { base, extensions };\n}"
     },
     
     "IMPLEMENTATION": {
@@ -307,10 +307,10 @@
       
       "sdk_functions": {
         "javascript": {
-          "generateWIA": "(lat, lng) => string",
-          "parseWIA": "(wiaCode) => object",
-          "validateWIA": "(wiaCode) => boolean",
-          "extendWIA": "(base, ...parts) => string",
+          "generateWIAPinCode": "(lat, lng) => string",
+          "parseWIAPinCode": "(wiaCode) => object",
+          "validateWIAPinCode": "(wiaCode) => boolean",
+          "extendWIAPinCode": "(base, ...parts) => string",
           "linkPhone": "(phone, wia) => Promise<boolean>"
         }
       }
@@ -363,7 +363,7 @@
     "LICENSE": {
       "type": "Trade Secret",
       "model": "Coca-Cola Strategy",
-      "reason": "주소는 인류의 기본권이므로 특허로 독점하지 않는다",
+      "reason": "Address is a basic human right, so we don't monopolize with patents",
       "api": "Open API with rate limits",
       "sdk": "Open Source SDKs"
     },
