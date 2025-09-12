@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <link rel="icon" type="image/png" href="https://wiacode.com/favicon.png">
-    <link rel="shortcut icon" type="image/png" href="https://wiacode.com/favicon.png">
+    <link rel="icon" type="image/png" href="https://wiapincode.com/favicon.png">
+    <link rel="shortcut icon" type="image/png" href="https://wiapincode.com/favicon.png">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>WIA Code API Documentation - YUJIN Transform Implementation</title>
-    <meta name="description" content="Official API documentation for WIA Code System using YUJIN Transform. Free tier and enterprise solutions.">
+    <title>WIA Pin Code API Documentation - YUJIN Transform Implementation</title>
+    <meta name="description" content="Official API documentation for WIA Pin Code System using YUJIN Transform. Free tier and enterprise solutions.">
     <style>
         :root {
             --primary: #764ba2;
@@ -184,7 +184,7 @@
 </head>
 <body>
     <div class="header">
-        <h1>WIA Code API Documentation</h1>
+        <h1>WIA Pin Code API Documentation</h1>
         <p style="font-size: 20px; margin-top: 10px;">Powered by YUJIN Transform</p>
         <p style="opacity: 0.9;">Free tier available • Enterprise solutions • 11cm precision globally</p>
     </div>
@@ -193,7 +193,7 @@
         <!-- Introduction -->
         <div class="api-section">
             <h2>🚀 Introduction</h2>
-            <p>The WIA Code API provides programmatic access to the YUJIN Transform algorithm, converting GPS coordinates to 9-digit universal location codes.</p>
+            <p>The WIA Pin Code API provides programmatic access to the YUJIN Transform algorithm, converting GPS coordinates to 9-digit universal location codes.</p>
             
             <div class="info-box">
                 <strong>📐 YUJIN Transform</strong><br>
@@ -272,7 +272,7 @@
             
             <div class="code-block">
 curl -H "X-API-Key: YOUR_API_KEY" \
-     https://api.wiacode.com/v1/encode
+     https://api.wiapincode.com/v1/encode
             </div>
             
             <table>
@@ -310,7 +310,7 @@ curl -H "X-API-Key: YOUR_API_KEY" \
                     <span class="method get">GET</span>
                     <strong>/v1/encode</strong>
                     <span class="badge free">FREE</span>
-                    <p>Convert GPS coordinates to WIA Code using YUJIN Transform</p>
+                    <p>Convert GPS coordinates to WIA Pin Code using YUJIN Transform</p>
                     
                     <h4>Parameters:</h4>
                     <table>
@@ -352,7 +352,7 @@ Response:
                     <span class="method get">GET</span>
                     <strong>/v1/decode</strong>
                     <span class="badge free">FREE</span>
-                    <p>Convert WIA Code back to GPS coordinates</p>
+                    <p>Convert WIA Pin Code back to GPS coordinates</p>
                     
                     <h4>Parameters:</h4>
                     <table>
@@ -364,7 +364,7 @@ Response:
                         <tr>
                             <td>wia</td>
                             <td>string</td>
-                            <td>WIA Code (e.g., "708-698-852")</td>
+                            <td>WIA Pin Code (e.g., "708-698-852")</td>
                         </tr>
                     </table>
                     
@@ -390,7 +390,7 @@ Response:
                     <span class="method post">POST</span>
                     <strong>/v1/validate</strong>
                     <span class="badge free">FREE</span>
-                    <p>Validate WIA Code format and checksum</p>
+                    <p>Validate WIA Pin Code format and checksum</p>
                     
                     <div class="code-block">
 POST /v1/validate
@@ -412,7 +412,7 @@ Response:
                     <span class="method get">GET</span>
                     <strong>/v1/distance</strong>
                     <span class="badge free">FREE</span>
-                    <p>Calculate distance between two WIA Codes</p>
+                    <p>Calculate distance between two WIA Pin Codes</p>
                     
                     <div class="code-block">
 GET /v1/distance?from=708-698-852&to=716-005-285
@@ -465,7 +465,7 @@ Response:
                     <span class="method post">POST</span>
                     <strong>/v1/enterprise/phone-link</strong>
                     <span class="badge paid">ENTERPRISE</span>
-                    <p>Link phone numbers to WIA Codes for delivery services</p>
+                    <p>Link phone numbers to WIA Pin Codes for delivery services</p>
                     
                     <div class="code-block">
 POST /v1/enterprise/phone-link
@@ -577,10 +577,10 @@ POST /v1/enterprise/phone-link
                 <h3>JavaScript/Node.js</h3>
                 <div class="code-block">
 // Install
-npm install wia-code-sdk
+npm install wia-pincode-sdk
 
 // Usage
-const WIA = require('wia-code-sdk');
+const WIA = require('wia-pincode-sdk');
 const wia = new WIA('YOUR_API_KEY');
 
 // Encode GPS to WIA
@@ -597,7 +597,7 @@ console.log(location.latitude, location.longitude);
                 <h3>Python</h3>
                 <div class="code-block">
 # Install
-pip install wia-code-sdk
+pip install wia-pincode-sdk
 
 # Usage
 from wia_code import WIAClient
@@ -643,7 +643,7 @@ echo $location->latitude . ', ' . $location->longitude;
 // 1. Customer provides phone number
 const phoneNumber = '+82-10-1234-5678';
 
-// 2. Get WIA Code linked to phone
+// 2. Get WIA Pin Code linked to phone
 const { wia_code } = await wia.getLocationByPhone(phoneNumber);
 
 // 3. Navigate to location
@@ -653,7 +653,7 @@ navigateTo(latitude, longitude);
             
             <h3>For Emergency Services</h3>
             <div class="code-block">
-// 1. Get caller's WIA Code
+// 1. Get caller's WIA Pin Code
 const wiaCode = '708-698-852';
 
 // 2. Find nearest emergency units
@@ -673,7 +673,7 @@ dispatch(units[0], wiaCode);
             
             <details>
                 <summary><strong>What is YUJIN Transform?</strong></summary>
-                <p style="margin-top: 10px;">YUJIN Transform is the mathematical formula that powers WIA Code, converting GPS coordinates to 9-digit codes. <a href="/docs/yujin-transform.html" target="_blank">Learn more →</a></p>
+                <p style="margin-top: 10px;">YUJIN Transform is the mathematical formula that powers WIA Pin Code, converting GPS coordinates to 9-digit codes. <a href="/docs/yujin-transform.html" target="_blank">Learn more →</a></p>
             </details>
             
             <details>
@@ -682,32 +682,32 @@ dispatch(units[0], wiaCode);
             </details>
             
             <details>
-                <summary><strong>How accurate is WIA Code?</strong></summary>
-                <p style="margin-top: 10px;">WIA Code provides 11cm precision at the equator, with even better precision at higher latitudes. This is more accurate than most GPS devices.</p>
+                <summary><strong>How accurate is WIA Pin Code?</strong></summary>
+                <p style="margin-top: 10px;">WIA Pin Code provides 11cm precision at the equator, with even better precision at higher latitudes. This is more accurate than most GPS devices.</p>
             </details>
             
             <details>
                 <summary><strong>Is the API available in my country?</strong></summary>
-                <p style="margin-top: 10px;">Yes! WIA Code works globally. Government and NGO usage is free in 50+ developing nations.</p>
+                <p style="margin-top: 10px;">Yes! WIA Pin Code works globally. Government and NGO usage is free in 50+ developing nations.</p>
             </details>
         </div>
 
         <!-- Contact -->
         <div class="api-section" style="text-align: center; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
             <h2>🤝 Ready to Get Started?</h2>
-            <p style="font-size: 18px; margin: 20px 0;">Join thousands of developers using WIA Code API</p>
+            <p style="font-size: 18px; margin: 20px 0;">Join thousands of developers using WIA Pin Code API</p>
             
             <div style="display: flex; gap: 20px; justify-content: center; margin-top: 30px;">
                 <a href="#" style="background: white; color: var(--primary); padding: 15px 30px; text-decoration: none; border-radius: 5px; font-weight: bold;">
                     Get Free API Key
                 </a>
-                <a href="mailto:api@wiacode.com" style="background: transparent; color: white; padding: 15px 30px; text-decoration: none; border: 2px solid white; border-radius: 5px; font-weight: bold;">
+                <a href="mailto:api@wiapincode.com" style="background: transparent; color: white; padding: 15px 30px; text-decoration: none; border: 2px solid white; border-radius: 5px; font-weight: bold;">
                     Contact Sales
                 </a>
             </div>
             
             <p style="margin-top: 30px; opacity: 0.9;">
-                Questions? Email us at <a href="mailto:api@wiacode.com" style="color: white;">api@wiacode.com</a>
+                Questions? Email us at <a href="mailto:api@wiapincode.com" style="color: white;">api@wiapincode.com</a>
             </p>
         </div>
     </div>
